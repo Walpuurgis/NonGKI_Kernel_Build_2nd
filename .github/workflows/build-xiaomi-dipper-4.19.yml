@@ -3,6 +3,52 @@ name: Build Xiaomi Mi 8 (AOSP Based A16) (Kernel 4.19)
 on:
   workflow_call:
   workflow_dispatch:
+  inputs:
+          KERNELSU_AUTO_FORK:
+            description: "Chose KSU Fork"
+            type: choice
+            default: "bakasu"
+            options:
+              - bakasu
+              - sukisu
+              - next
+              - rsuntk
+              - xxksu
+          SUSFS_ENABLE:
+            description: "Enable SUSFS"
+            type: boolean
+            default: true
+          NOMOUNT_ENABLE:
+            description: "Enable NoMount"
+            type: boolean
+            default: false
+          BASEBAND_GUARD_ENABLE:
+            description: "Enable Guard"
+            type: boolean
+            default: false
+          REKERNEL_ENABLE:
+            description: "Enable Re:Kernel"
+            type: boolean
+            default: false
+          DROIDSPACES_ENABLE:
+            description: "Enable Droidspaces (LXC/Docker)"
+            type: boolean
+            default: false
+          FGETPRIORITY_ENABLE:
+            description: "Enable fgetpriority"
+            type: boolean
+            default: false
+          VPNHIDE_ENABLE:
+            description: "Aktifkan VPN Hide"
+            type: boolean
+            default: false
+          PACK_METHOD:
+            description: "Format output"
+            type: choice
+            default: "AnyKernel3"
+            options:
+              - AnyKernel3
+              - MKBOOTIMG
 
 env:
   # Device env
