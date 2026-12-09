@@ -3,7 +3,7 @@ name: Build Xiaomi Mi 8 (AOSP Based A16) (Kernel 4.19)
 on:
   workflow_call:
   workflow_dispatch:
-  inputs:
+    inputs:
           KERNELSU_AUTO_FORK:
             description: "Chose KSU Fork"
             type: choice
@@ -51,6 +51,17 @@ on:
               - MKBOOTIMG
 
 env:
+  # test
+  KERNELSU_AUTO_FORK: ${{ inputs.KERNELSU_AUTO_FORK || 'bakasu' }}
+  SUSFS_ENABLE: ${{ inputs.SUSFS_ENABLE || 'true' }}
+  NOMOUNT_ENABLE: ${{ inputs.NOMOUNT_ENABLE || 'false' }}
+  BASEBAND_GUARD_ENABLE: ${{ inputs.BASEBAND_GUARD_ENABLE || 'false' }}
+  REKERNEL_ENABLE: ${{ inputs.REKERNEL_ENABLE || 'false' }}
+  DROIDSPACES_ENABLE: ${{ inputs.DROIDSPACES_ENABLE || 'false' }}
+  FGETPRIORITY_ENABLE: ${{ inputs.FGETPRIORITY_ENABLE || 'false' }}
+  VPNHIDE_ENABLE: ${{ inputs.VPNHIDE_ENABLE || 'false' }}
+  PACK_METHOD: ${{ inputs.PACK_METHOD || 'AnyKernel3' }}
+  
   # Device env
   DEVICE_NAME : "xiaomi_mi8"
   DEVICE_CODENAME : "dipper"
